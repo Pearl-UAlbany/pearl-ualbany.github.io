@@ -88,3 +88,8 @@ The local WebP illustrations in assets/illustrations depict only paper-white out
 
 
 Scroll entrances are supplied automatically by script.js for existing member-card, news-item, illustration, and folder classes. New entries using these structures inherit the effect without custom CSS. Touch screens use a short one-time entrance; desktop folder movement stays linked to scrolling. Content is visible without JavaScript. Reduced-motion preferences disable movement, and keyboard focus cancels an active entrance on the focused item.
+
+
+## Revised landing page and project heading
+
+The homepage uses home-intro--description for the lab description and home-updates for the News/photo layout. Edit News with the existing news-item structure; entries retain shared styling and entrances. On small screens the photo precedes News. Research Tracks follows this area. Projects begins with the research itself; its page h1 is visually hidden, while the first project uses track-heading to group its heading and decorative project-illustration. Keep the illustration aria-hidden with empty alt text. All changes for this revision are in Final/website.

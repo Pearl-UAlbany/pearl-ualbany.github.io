@@ -129,7 +129,7 @@ if ("IntersectionObserver" in window && Element.prototype.animate) {
   const arrivals = new Set([
     ...paperElements,
     ...document.querySelectorAll(
-      ".intro-illustration, .people-grid .person-card, .people-section > h2, .news-item",
+      ".intro-illustration, .home-lab-photo, .people-grid .person-card, .people-section > h2, .news-item",
     ),
   ]);
   const active = new Map();

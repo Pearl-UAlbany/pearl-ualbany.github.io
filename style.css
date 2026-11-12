@@ -1469,3 +1469,67 @@ main { padding-top: clamp(48px, 6vw, 88px); }
   .intro-illustrated { display: block; }
   .intro-illustration { display: none; }
 }
+
+/* Professor's revised landing layout: description above news and the lab photo. */
+.home-intro--description { display: block; padding: 0; }
+main > .home-intro--description:not(:last-child) { margin-bottom: clamp(40px, 5vw, 64px); }
+.home-intro--description::before { content: none; }
+.home-intro--description .intro-copy { max-width: none; }
+.home-intro--description .intro-copy::after { content: none; }
+.home-intro--description .intro-copy p:first-child {
+  max-width: 76ch;
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  line-height: 1.5;
+}
+.home-intro--description .intro-copy p + p {
+  max-width: 90ch;
+  font-size: clamp(1.0625rem, 1.5vw, 1.2rem);
+  line-height: 1.65;
+}
+.home-updates {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+  margin-bottom: var(--section-gap);
+}
+.home-updates .news-section { grid-column: 1; grid-row: 1; margin: 0; padding: 28px; min-width: 0; }
+.home-updates .news-list { margin-top: 16px; }
+.home-updates .news-item { grid-template-columns: 5rem minmax(0, 1fr); gap: 14px; }
+.home-updates .event-media { grid-template-columns: minmax(0, 1fr); }
+.home-lab-photo { grid-column: 2; grid-row: 1; position: sticky; top: 32px; min-width: 0; }
+.home-lab-photo img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 8px solid var(--sheet);
+  border-bottom: 12px solid var(--yellow);
+  border-radius: 3px 40px 3px 3px;
+  box-shadow: 0 14px 30px rgb(12 47 40 / 12%);
+}
+/* Keep the research art beside the actual first project, without an intro block. */
+.track-heading { position: sticky; top: 32px; align-self: start; min-width: 0; }
+.track-heading > h2 { font-size: clamp(1.8rem, 2.7vw, 2.5rem); }
+.project-illustration { width: min(100%, 260px); margin-top: 28px; }
+.project-illustration img { max-height: 190px; }
+@media (max-width: 1100px) {
+  .home-updates .news-item { grid-template-columns: 1fr; gap: 6px; }
+}
+@media (max-width: 900px) {
+  .home-updates { grid-template-columns: 1fr; gap: 36px; }
+  .home-lab-photo { position: static; grid-column: 1; grid-row: 1; }
+  .home-updates .news-section { grid-column: 1; grid-row: 2; }
+  .track-heading { position: static; display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 24px; align-items: center; }
+  .project-illustration { width: 100%; margin: 0; }
+}
+@media (max-width: 640px) {
+  .home-updates .news-section { padding: 24px 20px; }
+  .home-lab-photo img { border-width: 5px; border-bottom-width: 7px; border-radius: 3px 26px 3px 3px; }
+  .track-heading { grid-template-columns: 1fr; gap: 0; }
+  .track-heading > h2 { font-size: 1.8rem; }
+  .project-illustration { width: 148px; justify-self: end; margin-bottom: 8px; }
+}
+@media print {
+  .home-updates { display: block; }
+  .home-lab-photo, .track-heading { position: static; }
+}
